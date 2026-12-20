@@ -17,13 +17,14 @@
 \maketitle
 \begin{abstract}
 Choose a forest uniformly from all acyclic edge sets of \(K_{3,20}\).
-The event that some vertex on the side of size twenty has degree three
-is increasing, yet conditioning on it strictly decreases the inclusion
-probability of every edge. This disproves parts (b) and (c) of
-Kahn and Neiman's Conjecture~15. Schubr's three-terminal theorem
-implies that the same measure is Rayleigh, disproving part (a) as well.
-For \(K_{3,k}\) we determine exactly which common edge weights give
-this obstruction.
+The increasing event that some vertex on the larger side has degree
+three lowers the inclusion probability of every edge. By symmetry it
+suffices to compare mean forest sizes, which we do by counting the ways
+to connect the three vertices on the smaller side. This disproves
+parts (b) and (c) of Kahn and Neiman's Conjecture~15. By Schubr's
+three-terminal theorem the law is Rayleigh, disproving (a) as well.
+For \(K_{3,k}\) we find exactly when a common edge weight gives this
+obstruction.
 \end{abstract}
 
 \section{The question and the example}
@@ -31,13 +32,13 @@ Let \(X\) be a random subset of a finite nonempty set \(E\) and write
 \(\eta_e=\ind_{\{e\in X\}}\). Its law has the \emph{Feder--Mihail property}
 if for every increasing event \(\A\subseteq 2^E\) there is an \(e\in E\) with
 \(\Cov(\ind_{\A}(X),\eta_e)\geq 0\).
-Kahn and Neiman conjectured this property for weighted spanning forests
-and, more generally, for weighted matroid independent sets
-\cite[pp.~6--8, Conjecture~15(b),(c)]{KN}. In both classes each admissible set \(F\) receives mass proportional to
-\(\prod_{e\in F} w_e\). We use finite positive weights throughout.
-The additional convention allowing weights \(0\) and \(\infty\) to
-condition on absence and presence \cite[pp.~2--3, (2)]{KN}
-leaves these examples in both classes.
+For a random set of fixed size the covariances sum to zero, so the
+property is automatic. What if the size can vary? Kahn and Neiman
+conjectured the property for weighted spanning forests and, more
+generally, for weighted matroid independent sets
+\cite[pp.~6--8, Conjecture~15(b),(c)]{KN}. Each admissible set \(F\)
+receives mass proportional to \(\prod_{e\in F} w_e\). Finite positive
+weights suffice for our examples.
 
 Let \(G=K_{3,k}\) with vertex classes \(L,R\) of sizes \(3,k\),
 respectively, where \(k\geq 2\). On \(E=E(G)\), put
@@ -69,13 +70,12 @@ inside each component \(C\) of \(I\), giving \(|J|\leq |I|\) on summing.
 Adding that edge to \(I\) preserves acyclicity. Thus the same example
 disproves parts (b) and (c).
 
-The mechanism is a comparison of two ways to connect the three vertices
-of \(L\). One right vertex can take all three edges, or two right
-vertices can take two edges each. In the first case, one more right
-vertex remains free to be isolated. For large \(k\) the second case
-is so frequent that the expected size of the forest exceeds its
-conditional expectation given \(\A\). Symmetry turns this size comparison
-into the same strict inequality at every edge.
+To connect \(L\), either one right vertex takes three edges or two
+take two edges each. In the first case one extra right vertex is
+free to be isolated. The second case has quadratically many choices
+of vertices, against only \(k\) in the first. For fixed \(t\) and
+large \(k\) this pushes the mean size above the mean given \(\A\).
+By symmetry every edge then has negative covariance with \(\A\).
 
 \newpage
 \section{Counting forests}
@@ -179,11 +179,17 @@ Theorem~\ref{thm:main}.
 \end{proof}
 
 
-Since \(\A\) depends on every edge, the edge--event
-comparison does not test negative association, which concerns increasing
-events on disjoint sets of coordinates. The elementary proof of
-Theorem~\ref{thm:main} is independent of \cite{S}.
+It matters here that the event treats all edges alike.
+Kahn and Neiman \cite[p.~15]{KN} use the graph obtained by joining
+the two vertices on the smaller side of \(K_{2,k}\), \(k\ge5\), to
+show failure of the normalized matching property for uniform forests.
+Their event is presence of the added edge, so it has positive covariance
+with that edge's own indicator. Our event escapes this difficulty.
 
+Since \(\A\) depends on every edge, our comparison does not test
+negative association, which concerns increasing events on disjoint
+sets of coordinates. The elementary proof of Theorem~\ref{thm:main}
+is independent of \cite{S}.
 
 \paragraph{Formal verification.}
 The accompanying Lean~4 project verifies the counterexample to part~(c)

@@ -39,12 +39,14 @@ are [MatroidFM.counterexample and MatroidFM.covariance](lean/MatroidFM.lean).
 The graph interpretation, the common-weight calculation and the Rayleigh
 corollary lie outside the formalization.
 
-To check the supplied files and rebuild, use GNU Coreutils, Tectonic, Elan
-and Git. Initial dependency downloads require network access.
+To check the supplied files and rebuild, use GNU Coreutils, pdfLaTeX with
+the AMS packages, geometry and hyperref, Elan and Git. Initial dependency
+downloads require network access.
 
 ~~~sh
 sha256sum -c SHA256SUMS
-tectonic main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
 cd lean
 sha256sum -c SHA256SUMS
 lake exe cache get
