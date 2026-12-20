@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The Feder-Mihail property fails for uniform forests of complete bipartite graphs}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\title{The Feder--Mihail property fails for uniform forests of complete bipartite graphs}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose a forest uniformly from all acyclic edge sets of \(K_{3,20}\).
+The event that some vertex on the side of size twenty has degree three
+is increasing, yet conditioning on it strictly decreases the inclusion
+probability of every edge. This disproves parts (b) and (c) of
+Kahn and Neiman's Conjecture~15. Schubr's three-terminal theorem
+implies that the same measure is Rayleigh, disproving part (a) as well.
+For \(K_{3,k}\) we determine exactly which common edge weights give
+this obstruction.
+\end{abstract}
+
+\section{The question and the example}
+Let \(X\) be a random subset of a finite nonempty set \(E\) and write
+\(\eta_e=\ind_{\{e\in X\}}\). Its law has the \emph{Feder--Mihail property}
+if for every increasing event \(\A\subseteq 2^E\) there is an \(e\in E\) with
+\(\Cov(\ind_{\A}(X),\eta_e)\geq 0\).
+Kahn and Neiman conjectured this property for weighted spanning forests
+and, more generally, for weighted matroid independent sets
+\cite[pp.~6--8, Conjecture~15(b),(c)]{KN}. In both classes each admissible set \(F\) receives mass proportional to
+\(\prod_{e\in F} w_e\). We use finite positive weights throughout.
+The additional convention allowing weights \(0\) and \(\infty\) to
+condition on absence and presence \cite[pp.~2--3, (2)]{KN}
+leaves these examples in both classes.
+
+Let \(G=K_{3,k}\) with vertex classes \(L,R\) of sizes \(3,k\),
+respectively, where \(k\geq 2\). On \(E=E(G)\), put
+\[
+ \A=\{F\subseteq E:\text{ some }v\in R
+                  \text{ has all three incident edges in }F\}.
+\]
+This event is increasing on the full cube, since adding edges preserves
+any such triple. Give each spanning forest \(F\) probability proportional
+to \(t^{|F|}\), where \(t>0\). Here every acyclic edge set is allowed,
+including the empty set, with isolated vertices retained.
+
+\begin{theorem}\label{thm:main}
+For \(k=20\) and \(t=1\), every edge \(e\) satisfies
+\[
+ \Cov(\ind_{\A}(X),\eta_e)=-\frac{1}{181548}.
+\]
+In general, these covariances are all strictly negative if and only if
+\begin{equation}\label{eq:range}
+ k-1 > (3+t^{-1})^2\left(1+\frac{2t^{-1}+t^{-2}}{k}\right).
+\end{equation}
+\end{theorem}
+
+The forests form the independent sets of the graphic matroid. Indeed,
+they include the empty set and are closed under taking subsets.
+If forests \(I,J\) satisfy \(|I|<|J|\), some edge of \(J\) joins distinct
+components of \(I\). Otherwise \(J\) would have at most \(|C|-1\) edges
+inside each component \(C\) of \(I\), giving \(|J|\leq |I|\) on summing.
+Adding that edge to \(I\) preserves acyclicity. Thus the same example
+disproves parts (b) and (c).
+
+The mechanism is a comparison of two ways to connect the three vertices
+of \(L\). One right vertex can take all three edges, or two right
+vertices can take two edges each. In the first case, one more right
+vertex remains free to be isolated. For large \(k\) the second case
+is so frequent that the expected size of the forest exceeds its
+conditional expectation given \(\A\). Symmetry turns this size comparison
+into the same strict inequality at every edge.
+
+\newpage
+\section{Counting forests}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write \(Z\) for the total weight and \(N\) for the weight in \(\A\).
+A right vertex of degree zero or one contributes a factor \(C=1+3t\).
+Its incident edges cannot participate in a cycle. The remaining vertices
+on the right give exactly four possibilities.
+\[
+\begin{array}{lc}
+\hline
+\text{Degrees at least two on the right} & \text{Total weight}\\
+\hline
+\text{None}              & C^k\\
+2                       & 3k t^2 C^{k-1}\\
+3                       & k t^3 C^{k-1}\\
+2,2                     & 3k(k-1)t^4 C^{k-2}\\
+\hline
+\end{array}
+\]
+Indeed, if \(m\) right vertices have degree at least two, the subforest
+on these vertices and \(L\) has at most \(m+2\) edges. Hence the sum of
+their degrees minus \(m\) is at most two. A single vertex of degree
+two has three possible neighbor pairs. With two such vertices their
+pairs must be distinct, since equal pairs give a four-cycle. Conversely,
+distinct pairs give a path on five vertices. The last row therefore
+has \(\binom{k}{2}\cdot 3\cdot 2\) choices before the low-degree vertices
+are filled in.
+
+Only the third row contributes to \(N\). For \(p(t)=\Pr_t(\A)=N/Z\),
+the table yields
+\[
+ H(t):=\frac1{p(t)}
+  =1+\frac{1+3t}{kt^3}+\frac3t+\frac{3(k-1)t}{1+3t}.
+\]
+In particular, the ratio of the last row to the third increases with
+\(t\), and its derivative grows linearly with \(k-1\).
+To see how this affects the edge probabilities, differentiate the
+finite sums defining \(N\) and \(Z\). We get
+\[
+ \frac{t N'(t)}{Z(t)}=\E_t[\ind_{\A}(X)|X|],
+ \qquad
+ \frac{t Z'(t)}{Z(t)}=\E_t[|X|].
+\]
+Permutations within the two vertex classes preserve the law and the
+event and act transitively on edges. Since \(|X|=\sum_e\eta_e\),
+the quotient rule gives, for every \(e\),
+\[
+ 3k\,\Cov_t(\ind_{\A}(X),\eta_e)
+ =\Cov_t(\ind_{\A}(X),|X|)
+ =t p'(t)=-t p(t)^2 H'(t).
+\]
+Now
+\[
+ H'(t)=\frac{3(k-1)}{(1+3t)^2}
+       -\frac{3}{t^2}\left(1+\frac{2}{kt}+\frac{1}{kt^2}\right).
+\]
+Thus \(H'(t)>0\) is precisely \eqref{eq:range}.
+At \(k=20,t=1\), we get \(p(1)=20/369\) and \(H'(1)=9/80\),
+giving the stated covariance.
+\end{proof}
+
+At \(t=1\), condition \eqref{eq:range} becomes \(k^2-17k-48>0\),
+or \(k\geq20\). For fixed \(k\) the right side of \eqref{eq:range} decreases strictly from
+infinity to \(9\) as \(t\) increases. Thus this event witnesses failure
+for some \(t>0\) exactly when \(k\geq11\).
+These thresholds concern the specified event only.
+
+\newpage
+\section{The Rayleigh case}
+Part (a) of Conjecture~15 asks for the same conclusion for Rayleigh
+measures.
+A law is \emph{Rayleigh} if each pair of distinct coordinates has
+nonpositive covariance after every external field \cite[pp.~2--3]{KN}.
+Such a field reweights sets by products of coordinate weights and allows
+conditioning on prescribed coordinate values of positive joint probability.
+
+\begin{corollary}\label{cor:ray}
+The uniform forest law of \(K_{3,20}\) is Rayleigh and fails the
+Feder--Mihail property. Thus Conjecture~15(a) also fails.
+\end{corollary}
+
+\begin{proof}
+In Schubr's three-terminal theorem \cite[p.~2, Theorem~1.1]{S}, take
+the background graph to consist of the three isolated terminals \(L\).
+Add the independent sites \(R\), each joined to all terminals. Every
+edge of \(K_{3,20}\) is an added edge, so the theorem gives nonpositive
+covariance for any two distinct edges at arbitrary finite positive
+weights. These realize all finite positive external fields on the
+uniform forest law.
+
+For a field fixing some edges present and others absent, give these
+edges weights \(s\) and \(s^{-1}\), respectively, and keep the other
+weights fixed. If \(d\) edges are fixed present, divide every mass by
+\(s^d\) and let \(s\to\infty\). Exactly the forests satisfying all the
+prescriptions retain positive mass. Their total limiting mass is
+positive by hypothesis. Thus the normalized laws converge, and the
+nonpositive covariances pass to the remaining coordinates by continuity.
+The failure of the Feder--Mihail property follows from
+Theorem~\ref{thm:main}.
+\end{proof}
+
+
+Since \(\A\) depends on every edge, the edge--event
+comparison does not test negative association, which concerns increasing
+events on disjoint sets of coordinates. The elementary proof of
+Theorem~\ref{thm:main} is independent of \cite{S}.
+
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 project verifies the counterexample to part~(c)
+for the unit weights on a \(20\times 3\) array. Its independence predicate
+uses the column conditions in the counting proof. It proves the three
+matroid axioms directly, checks monotonicity on all subsets and computes
+the covariance for each coordinate by finite counting.
+The theorems are \texttt{MatroidFM.counterexample} and
+\texttt{MatroidFM.covariance}. The graph interpretation, the variable-weight
+calculation and the Rayleigh corollary are outside the formalization.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs in this paper,
+wrote the manuscript and the Lean code, and conducted the internal reviews.
+There has been no independent human verification.
+
+\begin{thebibliography}{2}
+\bibitem{KN}
+J.~Kahn and M.~Neiman, Negative correlation and log-concavity,
+\emph{Random Structures \& Algorithms} \textbf{37} (2010), 367--388.
+Page and conjecture references follow
+\href{https://arxiv.org/abs/0712.3507v3}{arXiv:0712.3507v3}.
+\bibitem{S}
+S.~Schubr, \emph{Negative edge correlation across a three-terminal
+forest interface}, preprint, edition~15, 16 December 2026.
+\href{https://doi.org/10.5281/zenodo.25313022}{doi:10.5281/zenodo.25313022}.
+\end{thebibliography}
+\end{document}
